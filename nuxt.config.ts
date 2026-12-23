@@ -5,12 +5,6 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Cena Navideña en Familia',
-      meta: [
-        {
-          name: 'description',
-          content: 'Te esperamos en casa para compartir una rica cena navideña en familia.'
-        }
-      ]
     }
   }
 })
