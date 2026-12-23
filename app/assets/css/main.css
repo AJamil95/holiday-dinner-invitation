@@ -1,0 +1,338 @@
+:root {
+  color-scheme: light;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  color: #48212a;
+  background: #8d2937;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-forest: #741f31;
+  --color-cream: #fbf7ed;
+  --color-ink: #48212a;
+  --color-muted: #82716d;
+  --color-red: #a52d3d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.invitation-page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 36px 20px;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgb(186 76 72 / 65%), transparent 58%),
+    #8d2937;
+}
+
+.snowfall {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -32px;
+  color: #fffaf1;
+  font-size: 15px;
+  text-shadow: 0 1px 5px rgb(255 255 255 / 55%);
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate3d(24px, calc(100vh + 60px), 0) rotate(220deg);
+  }
+}
+
+.invitation-page::before,
+.invitation-page::after {
+  position: absolute;
+  color: rgb(255 235 214 / 10%);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(180px, 30vw, 360px);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.invitation-page::before {
+  top: -105px;
+  left: -85px;
+  content: '❄';
+  transform: rotate(-18deg);
+}
+
+.invitation-page::after {
+  right: -80px;
+  bottom: -155px;
+  content: '✳';
+  transform: rotate(20deg);
+}
+
+.invitation-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 520px);
+  padding: 48px 52px 42px;
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 32px 32px 32px 10px;
+  background:
+    radial-gradient(ellipse at top, rgb(255 255 255 / 72%), transparent 62%),
+    var(--color-cream);
+  box-shadow: 0 22px 65px rgb(62 16 28 / 25%);
+  text-align: center;
+}
+
+.invitation-card::before {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 68px;
+  height: 25px;
+  border-radius: 8px 8px 3px 3px;
+  background: #78905d;
+  content: '';
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.holiday-sticker {
+  position: absolute;
+  z-index: 3;
+  top: -25px;
+  right: -24px;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #f3e5d7;
+  box-shadow: 0 5px 15px rgb(72 33 42 / 18%);
+  animation: sticker-float 3s ease-in-out infinite;
+}
+
+.sticker-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.sticker-emoji {
+  font-size: 43px;
+  line-height: 1;
+}
+
+.sticker-sparkle {
+  position: absolute;
+  top: 0;
+  left: -8px;
+  color: #c59b54;
+  font-size: 17px;
+}
+
+@keyframes sticker-float {
+  50% {
+    transform: translateY(-4px) rotate(4deg);
+  }
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--color-red);
+}
+
+.ornament {
+  font-size: 15px;
+}
+
+.eyebrow,
+.detail-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.invitation-label {
+  margin: 37px 0 9px;
+  color: var(--color-muted);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(52px, 11vw, 70px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.invitation-message {
+  max-width: 350px;
+  margin: 18px auto 0;
+  color: #657166;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 27px 0 23px;
+  color: var(--color-red);
+}
+
+.divider > span:not(.divider-star) {
+  height: 1px;
+  flex: 1;
+  background: #d9d4c8;
+}
+
+.divider-star {
+  font-size: 13px;
+}
+
+.event-details {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border: 1px solid #eee4d9;
+  border-radius: 18px;
+  background: #fffaf1;
+}
+
+.detail-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f3e5d7;
+  color: var(--color-red);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+}
+
+.detail-label {
+  margin: 0 0 4px;
+  color: var(--color-muted);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.detail-value {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  color: var(--color-red);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.map-link span {
+  font-size: 14px;
+}
+
+.map-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.closing-note {
+  margin: 27px 0 0;
+  color: var(--color-red);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .holiday-sticker {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .invitation-page {
+    padding: 34px 16px;
+  }
+
+  .invitation-card {
+    padding: 43px 24px 34px;
+  }
+
+  .holiday-sticker {
+    top: -21px;
+    right: -10px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .sticker-emoji {
+    font-size: 36px;
+  }
+
+  .invitation-label {
+    margin-top: 34px;
+  }
+
+  .detail-value {
+    font-size: 15px;
+  }
+
+  .detail {
+    padding: 12px;
+  }
+}
